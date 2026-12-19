@@ -1,0 +1,6 @@
+{
+  "name": "SUVARI",
+  "description": "Cinematic Egyptian luxury men's classic fashion and accessories storefront with interactive 3D studio previews, bilingual Arabic/English support, and an independent admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

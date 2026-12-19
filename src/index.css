@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090b;
+  --color-obsidian-soft: #111114;
+  --color-charcoal: #17171c;
+  --color-charcoal-elevated: #1e1e24;
+  --color-gold: #c9a45c;
+  --color-gold-light: #dfbf7e;
+  --color-gold-dim: #9a7d43;
+  --color-ivory: #f5f1e8;
+  --color-ivory-muted: #c8c1b3;
+  --color-ivory-dim: #8f897e;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-serif-ar: "Amiri", "Cormorant Garamond", Georgia, serif;
+  --font-sans-en: "DM Sans", system-ui, sans-serif;
+  --font-sans-ar: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f5f1e8;
+    scroll-behavior: smooth;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-sans-ar);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-sans-en);
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-serif-ar);
+  }
+
+  html[lang="en"] .font-display {
+    font-family: var(--font-serif-en);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 2px;
+  }
+}
+
+/* Luxury gold hairline dividers and scrollbars */
+.hairline-gold {
+  border-color: rgba(201, 164, 92, 0.22);
+}
+
+.hairline-ivory {
+  border-color: rgba(245, 241, 232, 0.12);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 92, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 92, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cinematic opening shimmer */
+@keyframes suvariLineGrow {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.animate-suvari-line {
+  transform-origin: center;
+  animation: suvariLineGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle gold gradient text utility */
+.text-gold-gradient {
+  background: linear-gradient(125deg, #f3e0b5 0%, #c9a45c 52%, #9a7d43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

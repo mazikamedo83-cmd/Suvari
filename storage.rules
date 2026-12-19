@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default deny — prevents unauthorized access to any bucket path
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerified() && request.auth.token.email == 'medomazika388@gmail.com';
+    }
+
+    function isActiveAdmin() {
+      return isOwnerEmail() || (
+        isVerified() &&
+        firestore.exists(/databases/ai-studio-edc037b0-cbf2-4de8-9f1d-08f93f3d54ee/documents/admins/$(request.auth.uid)) &&
+        firestore.get(/databases/ai-studio-edc037b0-cbf2-4de8-9f1d-08f93f3d54ee/documents/admins/$(request.auth.uid)).data.active == true
+      );
+    }
+
+    function isAllowedImageSlot(slot) {
+      return slot in ['product', 'hero', 'banner', 'logo', 'category'];
+    }
+
+    function isSafeImageName(fileName) {
+      return fileName.size() >= 5
+        && fileName.size() <= 160
+        && !fileName.matches('.*\\.\\..*')
+        && fileName.matches('^[a-zA-Z0-9._\\-]+\\.(jpg|jpeg|png|webp)$');
+    }
+
+    function isAllowedImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+    }
+
+    // Storefront catalog media only (no customer files or private uploads)
+    match /suvari-media/{slot}/{fileName} {
+      allow get: if isAllowedImageSlot(slot) && isSafeImageName(fileName);
+      allow list: if isActiveAdmin();
+      allow create, update: if isActiveAdmin()
+        && isAllowedImageSlot(slot)
+        && isSafeImageName(fileName)
+        && isAllowedImageUpload();
+      allow delete: if isActiveAdmin()
+        && isAllowedImageSlot(slot)
+        && isSafeImageName(fileName);
+    }
+  }
+}

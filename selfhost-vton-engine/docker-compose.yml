@@ -1,0 +1,23 @@
+services:
+  suvari-vton:
+    build: .
+    container_name: suvari-vton-engine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8010:8010"
+    environment:
+      # Generate a strong random token: openssl rand -hex 32
+      - VTON_SELFHOST_TOKEN=${VTON_SELFHOST_TOKEN}
+      - VTON_WEIGHTS_DIR=/app/weights
+      - VTON_MAX_IMAGE_MB=5
+      - VTON_OUTPUT_FORMAT=WEBP
+      - VTON_ALLOW_CPU=false
+    volumes:
+      - ./weights:/app/weights
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

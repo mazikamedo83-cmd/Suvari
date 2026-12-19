@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category for SUVARI menswear catalog.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionAr": { "type": "string", "maxLength": 400 },
+        "descriptionEn": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "nameAr", "nameEn", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public SUVARI catalog record. Strictly excludes costPrice, profit margins, numeric stock counts, supplier info, and internal notes.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "descriptionAr": { "type": "string", "maxLength": 2000 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "craftNoteAr": { "type": "string", "maxLength": 600 },
+        "craftNoteEn": { "type": "string", "maxLength": 600 },
+        "materialAr": { "type": "string", "maxLength": 160 },
+        "materialEn": { "type": "string", "maxLength": 160 },
+        "sellingPrice": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "available": { "type": "boolean" },
+        "lowStock": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+        "featured": { "type": "boolean" },
+        "model3dType": { "type": "string", "enum": ["none", "belt", "necktie", "cufflinks", "lapel_pin"] },
+        "model3dUrl": { "type": "string", "maxLength": 600 },
+        "images": { "type": "array", "description": "Bounded up to 10 safe HTTPS/asset image URLs." },
+        "variants": { "type": "array", "description": "Bounded up to 12 variants with boolean availability only." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "slug", "categorySlug", "nameAr", "nameEn", "sellingPrice", "available", "status", "featured", "images", "variants", "createdAt", "updatedAt"]
+    },
+    "ProductPrivate": {
+      "title": "ProductPrivate",
+      "description": "Admin-only private cost, margin, supplier notes, and exact inventory quantities.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "costPrice": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "supplierInfo": { "type": "string", "maxLength": 500 },
+        "variantStocks": { "type": "object", "description": "Map of variantId to numeric stock quantity." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "costPrice", "stockQuantity", "variantStocks", "updatedAt"]
+    },
+    "ShippingZone": {
+      "title": "ShippingZone",
+      "description": "Egyptian governorate shipping fee and delivery ETA.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "feeEgp": { "type": "number" },
+        "etaAr": { "type": "string", "maxLength": 80 },
+        "etaEn": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "nameAr", "nameEn", "feeEgp", "etaAr", "etaEn", "active", "sortOrder", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Coupon or discount campaign.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["percentage", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderEgp": { "type": "number" },
+        "startsAt": { "type": "string", "maxLength": 40 },
+        "endsAt": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "usageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "titleAr", "titleEn", "type", "value", "minOrderEgp", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with full shipping PII restricted to admin or owning user. Client creates cannot set costTotalEgp.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "phoneLast4": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "governorateCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "governorateNameAr": { "type": "string", "maxLength": 80 },
+        "governorateNameEn": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "enum": ["cod"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "subtotalEgp": { "type": "number" },
+        "discountEgp": { "type": "number" },
+        "shippingFeeEgp": { "type": "number" },
+        "totalEgp": { "type": "number" },
+        "costTotalEgp": { "type": "number" },
+        "items": { "type": "array", "description": "Bounded up to 30 ordered items (no costPrice)." },
+        "statusHistory": { "type": "array", "description": "Bounded up to 20 status transitions." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "customerPhone", "phoneLast4", "governorateCode", "governorateNameAr", "governorateNameEn", "address", "paymentMethod", "status", "subtotalEgp", "discountEgp", "shippingFeeEgp", "totalEgp", "items", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Minimized non-PII order status document keyed by orderNumber. Stores SHA-256 verificationHash instead of plaintext phoneLast4; contains zero name, phone, email, address, total, cost, or admin actor emails.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "verificationHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "governorateNameAr": { "type": "string", "maxLength": 80 },
+        "governorateNameEn": { "type": "string", "maxLength": 80 },
+        "etaAr": { "type": "string", "maxLength": 80 },
+        "etaEn": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        "itemCount": { "type": "number" },
+        "statusHistory": { "type": "array", "description": "Bounded up to 20 public status entries without actor emails." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "verificationHash", "governorateNameAr", "governorateNameEn", "status", "itemCount", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Admin-only CRM customer summary.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "governorateNameAr": { "type": "string", "maxLength": 80 },
+        "governorateNameEn": { "type": "string", "maxLength": 80 },
+        "orderCount": { "type": "number" },
+        "totalSpentEgp": { "type": "number" },
+        "lastOrderNumber": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "orderCount", "totalSpentEgp", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata reference for validated JPEG/PNG/WebP images stored in Firebase Storage or bundled editorial assets.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "sizeBytes": { "type": "number" },
+        "altAr": { "type": "string", "maxLength": 200 },
+        "altEn": { "type": "string", "maxLength": 200 },
+        "slot": { "type": "string", "enum": ["product", "hero", "banner", "logo", "category"] },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "fileName", "slot", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global SUVARI brand, contact, social, language, currency, and shipping threshold settings.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "taglineAr": { "type": "string", "maxLength": 200 },
+        "taglineEn": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "heroImageUrl": { "type": "string", "maxLength": 600 },
+        "heroHeadlineAr": { "type": "string", "maxLength": 200 },
+        "heroHeadlineEn": { "type": "string", "maxLength": 200 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "addressAr": { "type": "string", "maxLength": 240 },
+        "addressEn": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "defaultLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "currency": { "type": "string", "enum": ["EGP"] },
+        "freeShippingThresholdEgp": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "defaultLanguage", "currency", "freeShippingThresholdEgp", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer contact form submission.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "replied", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Role-based access record for SUVARI administrators.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "manager", "staff"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security audit record verified against request.auth.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Catalog categories." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Public SUVARI product catalog (zero private cost/stock fields)." },
+    "/productPrivate/{productId}": { "schema": { "$ref": "#/entities/ProductPrivate" }, "description": "Admin-only cost, margin, notes, and exact inventory records." },
+    "/shippingZones/{zoneId}": { "schema": { "$ref": "#/entities/ShippingZone" }, "description": "27 Egyptian governorates shipping fees." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Discounts and coupon codes." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Global storefront settings." },
+    "/media/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Admin media library references." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "PII-protected customer orders." },
+    "/orderTracking/{orderNumber}": { "schema": { "$ref": "#/entities/OrderTracking" }, "description": "Minimized non-PII order status lookup with SHA-256 verification hash." },
+    "/customers/{customerId}": { "schema": { "$ref": "#/entities/CustomerRecord" }, "description": "Admin-only customer CRM records." },
+    "/inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/Inquiry" }, "description": "Customer contact inquiries." },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "RBAC admin accounts." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit trail." }
+  }
+}
